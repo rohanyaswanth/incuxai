@@ -812,12 +812,7 @@
     .careers-right .apply-btn {
       background: #2563eb;
       color: #fff;
-      border-radius: 50px;
-      padding: 12px 28px;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-    }
+      border-radius: 50px }
 
 
     @media (max-width:768px) {
@@ -937,9 +932,7 @@
         display: none;
       }
 
-      .partners .logos {
-        justify-content: center;
-      }
+
 
       .footer .grid {
         grid-template-columns: 1fr 1fr;
@@ -1025,6 +1018,7 @@
         }
       }
     }
+.team-photo { width:100px; height:100px; border-radius:50%; border:3px solid var(--primary); }
   </style>
 </head>
 
@@ -1039,6 +1033,7 @@
       <li><a href="#products">Solutions</a></li>
       <li><a href="#events">C2C</a></li>
       <li><a href="#careers">Careers</a></li>
+<li><a href="#team">Team</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-cta">
@@ -1056,6 +1051,7 @@
     <a href="#products" onclick="closeMobileNav()">Solutions</a>
     <a href="#events" onclick="closeMobileNav()">C2C</a>
     <a href="#careers" onclick="closeMobileNav()">Careers</a>
+<a href="#team" onclick="closeMobileNav()">Team</a>
     <a href="#contact" onclick="closeMobileNav()">Contact</a>
   </nav>
 
@@ -1111,17 +1107,7 @@
     </div>
   </div>
 
-  <!-- TRUSTED BY -->
-  <section class="partners" id="partners">
-    <h2 class="eyebrow">Trusted &amp; Associated With</h2>
-    <div class="logos">
-      <div class="logo">IIT Hyderabad</div>
-      <div class="logo">RTIH Anantapur</div>
-      <div class="logo">Partner A</div>
-      <div class="logo">Partner B</div>
-      <div class="logo">Partner C</div>
-    </div>
-  </section>
+
 
   <!-- HACKATHON BANNER -->
   <section class="hackathon-banner" id="hackathon-banner">
@@ -1245,119 +1231,115 @@
     </div>
   </section>
 
-  <!-- CAREERS -->
-  <section id="careers" style="background:#fff; padding:80px 60px;">
-    <div style="max-width:1200px; margin:0 auto; display:grid; 
-              grid-template-columns:1fr 1fr; gap:60px; align-items:center;">
+<!-- CAREERS -->
+<section id="careers" style="background:#f8fafc; padding:100px 60px;">
+  <div style="max-width:900px; margin:0 auto;">
+    
+    <h1 style="font-family:'Syne',sans-serif; font-size:clamp(2rem,4vw,3.2rem); 
+               font-weight:800; color:#0a0f1e; margin:0 0 24px; line-height:1.15;">
+      Welcome to Careers at IncuXai
+    </h1>
 
-      <!-- LEFT: Single image with overlay text -->
-      <div style="position:relative; border-radius:16px; overflow:hidden;">
-        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&q=80" alt="Careers" style="width:100%; height:460px; object-fit:cover; 
-               object-position:center; display:block;" />
-        <!-- Dark overlay -->
-        <div style="position:absolute; inset:0; 
-                  background:linear-gradient(to top, rgba(0,0,0,0.75) 0%, 
-                  rgba(0,0,0,0.3) 60%, transparent 100%);"></div>
-        <!-- Text overlay -->
-        <div style="position:absolute; bottom:32px; left:32px;">
-          <div style="font-family:'Syne',sans-serif; font-weight:800; 
-                    font-size:2rem; line-height:1.3;">
-            <div style="color:#ffffff;">You Learn</div>
-            <div style="color:#60a5fa;">You Build</div>
-            <div style="color:#ffffff;">You Lead</div>
-            <div style="color:#60a5fa;">Here</div>
-          </div>
-        </div>
-      </div>
+    <p style="font-size:1.2rem; font-weight:700; color:#0a0f1e; margin:0 0 20px;">
+      Choose your impact.
+    </p>
 
-      <!-- RIGHT: Text content -->
-      <div>
-        <div style="font-size:0.72rem; letter-spacing:0.12em; 
-                  color:#0f766e; font-weight:600; 
-                  text-transform:uppercase; margin-bottom:12px;">
-          CAREERS
-        </div>
-        <h2 style="font-family:'Syne',sans-serif; font-size:2.8rem; 
-                 font-weight:800; color:#0a0f1e; margin:0 0 20px;">
-          Join Us
-        </h2>
-        <p style="font-size:1rem; color:#64748b; line-height:1.75; 
-                max-width:420px; margin-bottom:28px;">
-          Shape the future of AI in core industries. We're looking
-          for bold thinkers, builders, and leaders ready to make
-          a real-world impact.
+    <p style="font-size:1rem; color:#64748b; line-height:1.85; 
+              max-width:680px; margin:0 0 48px;">
+      Are you ready to apply your knowledge and background to exciting new 
+      challenges in AI? From learning to leadership, this is your chance to 
+      take your career to the next level at IncuXai — built by IIT alumni, 
+      solving real problems across Healthcare, Construction, and Branding.
+    </p>
+
+    <div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:60px;">
+      <button class="btn btn-primary" style="padding:14px 36px; font-size:1rem; border-radius:6px;">
+        Apply Now →
+      </button>
+      <span style="display:inline-flex; align-items:center; gap:8px; 
+                   background:#dcfce7; color:#16a34a; border-radius:6px;
+                   padding:14px 24px; font-size:0.9rem; font-weight:700;">
+        ● Hiring Open
+      </span>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px;">
+      
+      <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; 
+                  padding:32px; border-top:3px solid #2563eb;">
+        <div style="font-size:1.8rem; margin-bottom:12px;">🧠</div>
+        <h3 style="font-family:'Syne',sans-serif; font-size:1.1rem; 
+                   font-weight:800; color:#0a0f1e; margin:0 0 8px;">
+          AI Engineer
+        </h3>
+        <p style="font-size:0.875rem; color:#64748b; line-height:1.65; margin:0;">
+          Design and implement AI pipelines for healthcare, 
+          construction, and branding domains.
         </p>
-        <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
-          <span style="background:#dcfce7; color:#16a34a; border-radius:50px; 
-                     padding:8px 18px; font-size:0.8rem; font-weight:700;">
-            Hiring Open
-          </span>
-          <button class="btn btn-primary" style="border-radius:50px; 
-                padding:12px 28px; font-size:0.95rem;">
-            Apply Now →
-          </button>
-        </div>
+      </div>
+
+      <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; 
+                  padding:32px; border-top:3px solid #7c3aed;">
+        <div style="font-size:1.8rem; margin-bottom:12px;">💻</div>
+        <h3 style="font-family:'Syne',sans-serif; font-size:1.1rem; 
+                   font-weight:800; color:#0a0f1e; margin:0 0 8px;">
+          Frontend Developer
+        </h3>
+        <p style="font-size:0.875rem; color:#64748b; line-height:1.65; margin:0;">
+          Build beautiful, responsive web interfaces for 
+          IncuXai's AI-powered platforms.
+        </p>
+      </div>
+
+      <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; 
+                  padding:32px; border-top:3px solid #059669;">
+        <div style="font-size:1.8rem; margin-bottom:12px;">📊</div>
+        <h3 style="font-family:'Syne',sans-serif; font-size:1.1rem; 
+                   font-weight:800; color:#0a0f1e; margin:0 0 8px;">
+          Data Analyst Intern
+        </h3>
+        <p style="font-size:0.875rem; color:#64748b; line-height:1.65; margin:0;">
+          Analyze real-world datasets and generate insights 
+          for core industry AI applications.
+        </p>
       </div>
 
     </div>
-  </section>
-  <div class="careers-left">
-    <div style="position:relative; display:inline-block; width:100%;">
-      <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&q=80" alt="Team Collaboration" style="width:100%; height:420px; object-fit:cover; 
-             object-position:center top; border-radius:12px; display:block;" />
-      <div style="position:absolute; bottom:24px; left:24px; 
-                display:flex; flex-direction:column;
-                font-family:'Syne',sans-serif; font-size:1.6rem; 
-                font-weight:800; line-height:1.4;">
-        <span style="color:#ffffff;">You Learn</span>
-        <span style="color:#60a5fa;">You Build</span>
-        <span style="color:#ffffff;">You Lead</span>
-        <span style="color:#60a5fa;">Here</span>
-      </div>
-    </div>
-  </div>
-  <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&q=80" alt="Team Collaboration" />
-  <div class="overlay-text">
-    <span>You Learn</span>
-    <span>You Build</span>
-    <span>You Lead</span>
-    <span>Here</span>
-  </div>
-  </div>
-  <div class="careers-right">
-    <div class="label">CAREERS</div>
-    <h2>Join Us</h2>
-    <p>Shape the future of AI in core industries. We're looking for bold thinkers, builders, and leaders ready to make
-      a real‑world impact.</p>
-    <div class="badge">Hiring Open</div>
-    <button class="apply-btn">Apply Now →</button>
-  </div>
-  </section>
 
-  <!-- TESTIMONIALS -->
-  <section class="section" id="testimonials">
-    <div class="center">
-      <h2 class="eyebrow">What People Say</h2>
-      <h1 class="title">Testimonials</h1>
+  </div>
+</section>
+
+  <!-- TEAM -->
+<section id="team" style="background:#0a0a0a; padding:100px 60px;">
+  <div class="center" style="max-width:900px; margin:0 auto;">
+    <h2 class="eyebrow" style="color:#60a5fa;">Our Team</h2>
+    <h1 class="title" style="color:#fff;">Meet the Founders</h1>
+    <p class="subtitle" style="color:#94a5b8; max-width:680px; margin:auto;">Passionate innovators driving AI forward across industries.</p>
+  </div>
+  <div class="grid-3" style="margin-top:60px; gap:30px;">
+    <!-- Team Member 1 -->
+    <div class="glass-card" style="background:#1a1a1a; text-align:center; padding:40px;">
+      <img src="https://via.placeholder.com/100" alt="Member 1" class="team-photo" style="width:100px; height:100px; border-radius:50%; border:3px solid #2563eb; margin-bottom:20px;" />
+      <h3 class="title" style="color:#fff; margin:0;">Name 1</h3>
+      <p class="subtitle" style="color:#60a5fa; margin:8px 0;">Role 1</p>
+      <p style="color:#94a3b8; font-size:0.9rem;">Short bio for member 1.</p>
     </div>
-    <div class="grid-3" style="margin-top:40px;">
-      <div class="testimonial">
-        <p>“IncuXai transformed our approach to AI in construction, delivering tangible ROI within weeks.”</p>
-        <div><strong>John Doe</strong>, CTO, Partner Company</div>
-        <div class="stars">★★★★★</div>
-      </div>
-      <div class="testimonial">
-        <p>“The hackathon experience was intense and rewarding. Great mentorship and prizes!”</p>
-        <div><strong>Jane Smith</strong>, Student, IIT Hyderabad</div>
-        <div class="stars">★★★★★</div>
-      </div>
-      <div class="testimonial">
-        <p>“I landed an internship after the workshop – the real‑world projects are invaluable.”</p>
-        <div><strong>Arun Kumar</strong>, Intern</div>
-        <div class="stars">★★★★★</div>
-      </div>
+    <!-- Team Member 2 -->
+    <div class="glass-card" style="background:#1a1a1a; text-align:center; padding:40px;">
+      <img src="https://via.placeholder.com/100" alt="Member 2" class="team-photo" style="width:100px; height:100px; border-radius:50%; border:3px solid #2563eb; margin-bottom:20px;" />
+      <h3 class="title" style="color:#fff; margin:0;">Name 2</h3>
+      <p class="subtitle" style="color:#60a5fa; margin:8px 0;">Role 2</p>
+      <p style="color:#94a3b8; font-size:0.9rem;">Short bio for member 2.</p>
     </div>
-  </section>
+    <!-- Team Member 3 -->
+    <div class="glass-card" style="background:#1a1a1a; text-align:center; padding:40px;">
+      <img src="https://via.placeholder.com/100" alt="Member 3" class="team-photo" style="width:100px; height:100px; border-radius:50%; border:3px solid #2563eb; margin-bottom:20px;" />
+      <h3 class="title" style="color:#fff; margin:0;">Name 3</h3>
+      <p class="subtitle" style="color:#60a5fa; margin:8px 0;">Role 3</p>
+      <p style="color:#94a3b8; font-size:0.9rem;">Short bio for member 3.</p>
+    </div>
+  </div>
+</section>
 
   <!-- CONTACT -->
   <section class="section" id="contact">
@@ -1483,7 +1465,7 @@
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
     }, { threshold: 0.12 });
-    document.querySelectorAll('.section, .partners, .hackathon-banner, .testimonial').forEach(el => revealObserver.observe(el));
+    document.querySelectorAll('.section, .hackathon-banner, .testimonial').forEach(el => revealObserver.observe(el));
   </script>
 </body>
 
