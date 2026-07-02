@@ -1,330 +1,1029 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IncuXai — AI for Core Domains</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet" />
   <style>
     /* DESIGN SYSTEM */
     :root {
-      --bg-dark: #0f172a;               /* dark navy */
-      --bg-light: #f8fafc;              /* light background */
-      --primary: #2563eb;               /* blue */
-      --text: #0a0f1e;                 /* dark text */
+      --bg-dark: #0f172a;
+      /* dark navy */
+      --bg-light: #f8fafc;
+      /* light background */
+      --primary: #2563eb;
+      /* blue */
+      --text: #0a0f1e;
+      /* dark text */
       --accent-gradient: linear-gradient(135deg, #0f172a, #1e3a8a, #1d4ed8);
-      --border: #e2e8f0;               /* subtle border */
-      --radius: 0.5rem;                /* 8px */
+      --border: #e2e8f0;
+      /* subtle border */
+      --radius: 0.5rem;
+      /* 8px */
       --font-head: 'Syne', sans-serif;
       --font-body: 'Inter', sans-serif;
     }
-    html { scroll-behavior: smooth; }
-    body { margin:0; font-family: var(--font-body); background: var(--bg-light); color: var(--text); }
-    a { color: inherit; text-decoration: none; }
-    img { max-width:100%; display:block; }
-    ::-webkit-scrollbar { width:6px; }
-    ::-webkit-scrollbar-track { background: var(--bg-light); }
-    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius:3px; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg-light);
+      color: var(--text);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-light);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 3px;
+    }
 
     /* UTILS */
-    .btn { display:inline-flex; align-items:center; gap:6px; padding:10px 22px; border-radius:50px; font-size:0.875rem; font-weight:600; cursor:pointer; transition:all 0.2s; border:none; }
-    .btn-primary { background: var(--primary); color:#fff; }
-    .btn-primary:hover { background:#1e51b5; }
-    .btn-outline { border:1px solid var(--border); background:transparent; color:var(--text); }
-    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
-    .btn-hackathon { background: linear-gradient(135deg, #f59e0b, #ef4444); color: white; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.02em; border: none; border-radius: 50px; padding: 9px 20px; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.45); transition: all 0.2s ease; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-    .btn-hackathon::before { content: ""; width: 7px; height: 7px; background: #fff; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255,255,255,0.25); animation: pulse 1.5s infinite; }
-    .btn-hackathon:hover { box-shadow: 0 6px 20px rgba(245, 158, 11, 0.65); transform: scale(1.04); }
-    @keyframes pulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.5); } 100% { opacity: 1; transform: scale(1); } }
-    .glass-card { backdrop-filter: blur(12px); background: rgba(255,255,255,0.08); border:1px solid var(--border); border-radius:var(--radius); padding:20px; }
-    .section { padding:80px 60px; max-width:1200px; margin:0 auto; }
-    .full-width { width:100%; }
-    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
-    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
-    .center { text-align:center; }
-    /* PRODUCTS SECTION STYLES */
-    .products-tabs { display:flex; justify-content:center; gap:12px; margin-bottom:48px; }
-    .tab-btn { background:#f1f5f9; color:#64748b; border:1.5px solid #e2e8f0; border-radius:50px; padding:10px 28px; font-weight:600; cursor:pointer; transition:all 0.2s; }
-    .tab-btn.active { background:#2563eb; color:#fff; border-color:#2563eb; box-shadow:0 4px 14px rgba(37,99,235,0.4); }
-    .tab-btn:hover { border-color:#2563eb; color:#2563eb; }
-    .tab-panel { display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center; }
-    .product-img { width:100%; height:480px; object-fit:cover; border-radius:20px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.12); }
-    .product-domain { font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:#2563eb; font-weight:700; margin-bottom:12px; }
-    .product-title { font-family:var(--font-head); font-size:2.4rem; font-weight:800; line-height:1.15; color:#0a0f1e; margin-bottom:16px; }
-    .product-description { font-size:1rem; color:#64748b; line-height:1.75; margin-bottom:28px; max-width:420px; }
-    .feature { color:#2563eb; margin-bottom:8px; }
-    .product-cta { padding:12px 28px; border-radius:50px; font-weight:700; }
-    @media (max-width: 768px) {
-      .tab-panel { grid-template-columns:1fr; }
-      .product-img { height:260px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
     }
-    .eyebrow { font-size:0.78rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--primary); margin-bottom:12px; }
-    .title { font-family:var(--font-head); font-size:2.5rem; font-weight:800; line-height:1.2; margin:0 0 20px; }
-    .title span.gradient { background: var(--accent-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .subtitle { font-size:1rem; color:var(--text); max-width:600px; margin:auto; }
-    .navbar { position:fixed; top:0; left:0; right:0; z-index:1000; display:flex; align-items:center; justify-content:space-between; padding:15px 60px; transition:background 0.3s, box-shadow 0.3s; }
-    .navbar.scrolled { background: var(--bg-dark); box-shadow:0 2px 8px rgba(0,0,0,0.2); }
-    .nav-logo { font-family:var(--font-head); font-size:1.4rem; color:var(--primary); }
-    .nav-logo span { color:var(--primary); }
-    .nav-links { display:flex; gap:24px; list-style:none; }
-    .nav-links a { font-size:0.9rem; color:var(--bg-light); transition:color 0.2s; }
-    .nav-links a:hover, .nav-links a.active { color:var(--primary); }
-    .nav-cta { display:flex; gap:12px; }
-    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
-    .hamburger span { width:24px; height:2px; background:var(--bg-light); border-radius:2px; transition:0.3s; }
-    .mobile-nav { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); flex-direction:column; align-items:center; justify-content:center; gap:30px; z-index:999; }
-    .mobile-nav.open { display:flex; }
-    .mobile-nav a { font-size:1.3rem; color:#fff; }
-    .hero { background: var(--bg-dark); color:#fff; padding:120px 60px; }
-    .hero-left h1 { font-size:3rem; margin:0; }
-    .hero-left h1 span.gradient { background: var(--accent-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .hero-left p { margin:20px 0; color:#e0e7ff; }
-    .hero-actions { display:flex; gap:15px; }
-    .hero-card { background:rgba(255,255,255,0.1); border-radius:var(--radius); padding:20px; color:#fff; }
-    .hero-card h3 { margin:0 0 10px; font-size:1.2rem; }
-    .progress { height:6px; background:rgba(255,255,255,0.2); border-radius:3px; overflow:hidden; margin-top:8px; }
-    .progress div { height:100%; background:var(--primary); }
-    .hero-stats { display:flex; gap:30px; margin-top:30px; color:#fff; }
-    .hero-stats div { text-align:center; }
-    .hero-stats span { display:block; font-size:1.5rem; font-weight:800; }
-    .marquee-wrap { overflow:hidden; background:var(--bg-light); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:12px 0; }
-    .marquee-track { display:flex; gap:40px; animation:marquee 25s linear infinite; }
-    .marquee-wrap:hover .marquee-track { animation-play-state:paused; }
-    .marquee-item { font-size:0.85rem; font-weight:600; color:var(--text); text-transform:uppercase; }
-    .marquee-item span { color:var(--primary); margin-left:4px; font-style:italic; }
-    @keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
-    .partners { background:var(--bg-light); text-align:center; padding:40px 0; }
-    .partners .logos { display:flex; justify-content:center; gap:30px; flex-wrap:wrap; }
-    .partners .logo { width:100px; height:60px; background:#ddd; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:0.8rem; color:#555; }
-    .hackathon-banner { background:var(--bg-dark); color:#fff; padding:80px 60px; text-align:center; }
-    .hackathon-banner h2 { font-size:2.5rem; margin-bottom:20px; }
-    .countdown { display:flex; justify-content:center; gap:20px; font-size:1.2rem; margin:20px 0; }
-    .countdown div { text-align:center; }
-    .countdown span { display:block; font-size:2rem; font-weight:800; }
-    .testimonial { background:var(--bg-light); padding:40px; border-radius:var(--radius); box-shadow:0 2px 6px rgba(0,0,0,0.1); }
-    .testimonial p { font-style:italic; margin-bottom:12px; }
-    .stars { color:#ffb400; }
-    .footer { background:var(--bg-dark); color:#fff; padding:60px 0; }
-    .footer .grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:30px; max-width:1200px; margin:auto; }
-    .footer a { color:#ccc; }
-    .footer a:hover { color:#fff; }
-    .footer-bottom { text-align:center; margin-top:30px; font-size:0.85rem; color:#aaa; }
-    .back-top { position:fixed; bottom:30px; right:30px; width:40px; height:40px; background:var(--primary); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transition:opacity 0.3s; }
-    .back-top.visible { opacity:1; }
 
-/* C2C section */
-.c2c-section {
-  background:#0a0a0a;
-  padding:100px 60px;
-}
-.c2c-header {
-  max-width:800px;
-  margin-bottom:60px;
-}
-.c2c-eyebrow {
-  font-size:0.72rem;
-  text-transform:uppercase;
-  letter-spacing:0.14em;
-  color:#60a5fa;
-  margin-bottom:16px;
-}
-.c2c-title {
-  font-family:var(--font-head);
-  font-size:4.5rem;
-  font-weight:800;
-  line-height:1.05;
-  color:#fff;
-}
-.c2c-cards {
-  display:flex;
-  flex-wrap:nowrap;
-  gap:16px;
-  overflow-x:auto;
-}
-.c2c-card {
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  min-width:260px;
-  min-height:320px;
-  padding:32px;
-  border-radius:4px;
-  color:#fff;
-  flex:1;
-  transition:transform 0.3s ease, box-shadow 0.3s ease;
-}
-.c2c-card:hover {
-  transform:translateY(-8px);
-  box-shadow:0 24px 48px rgba(0,0,0,0.5);
-}
-.c2c-number {
-  font-size:0.68rem;
-  letter-spacing:0.1em;
-  color:rgba(255,255,255,0.6);
-}
-.c2c-card-title {
-  font-family:var(--font-head);
-  font-size:1.1rem;
-  font-weight:800;
-  margin:12px 0;
-}
-.c2c-desc {
-  font-size:0.8rem;
-  line-height:1.6;
-  color:rgba(255,255,255,0.8);
-}
-.c2c-cta {
-  font-size:0.82rem;
-  font-weight:600;
-  color:#fff;
-}
-@media (max-width:768px) {
-  .c2c-title {
-    font-size:2.5rem;
-  }
-  .c2c-cards {
-    flex-direction:column;
-  }
-  .c2c-card {
-    min-height:280px;
-    width:100%;
-  }
-}
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
 
-/* Solutions grid for desktop */
-.solutions-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 40px;
-}
-.solution-card {
-  position: relative;
-  height: 480px;
-  border-radius: 16px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.3s ease, background 0.3s ease;
-  background-size: cover;
-  background-position: center;
-}
-.solution-card:hover { transform: scale(1.02); }
-.solution-card .overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
-  transition: background 0.3s ease;
-}
-.solution-card:hover .overlay {
-  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.25) 50%, transparent 100%);
-}
-.card-content {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 28px;
-  color: #fff;
-  font-family: var(--font-head);
-}
-.domain-tag {
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #93c5fd;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-.card-title {
-  font-size: 1.4rem;
-  font-weight: 800;
-  line-height: 1.2;
-  margin-bottom: 12px;
-}
-.card-title em { font-style: normal; }
-.learn-more {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #fff;
-}
+    .btn-primary:hover {
+      background: #1e51b5;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-hackathon {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: white;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      border: none;
+      border-radius: 50px;
+      padding: 9px 20px;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.45);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-hackathon::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+      animation: pulse 1.5s infinite;
+    }
+
+    .btn-hackathon:hover {
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.65);
+      transform: scale(1.04);
+    }
+
+    @keyframes pulse {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(1.5);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .glass-card {
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .section {
+      padding: 80px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    /* PRODUCTS SECTION STYLES */
+    .products-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .tab-btn {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 50px;
+      padding: 10px 28px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+
+    .tab-btn:hover {
+      border-color: #2563eb;
+      color: #2563eb;
+    }
+
+    .tab-panel {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    .product-domain {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #2563eb;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .product-title {
+      font-family: var(--font-head);
+      font-size: 2.4rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0a0f1e;
+      margin-bottom: 16px;
+    }
+
+    .product-description {
+      font-size: 1rem;
+      color: #64748b;
+      line-height: 1.75;
+      margin-bottom: 28px;
+      max-width: 420px;
+    }
+
+    .feature {
+      color: #2563eb;
+      margin-bottom: 8px;
+    }
+
+    .product-cta {
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      .tab-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .product-img {
+        height: 260px;
+      }
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .title {
+      font-family: var(--font-head);
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 20px;
+    }
+
+    .title span.gradient {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text);
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 60px;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    .navbar.scrolled {
+      background: var(--bg-dark);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-logo {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+
+    .nav-logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      color: var(--bg-light);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      display: flex;
+      gap: 12px;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--bg-light);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      z-index: 999;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      font-size: 1.3rem;
+      color: #fff;
+    }
+
+    .hero {
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 120px 60px;
+    }
+
+    .hero-left h1 {
+      font-size: 3rem;
+      margin: 0;
+    }
+
+    .hero-left h1 span.gradient {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-left p {
+      margin: 20px 0;
+      color: #e0e7ff;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 15px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      padding: 20px;
+      color: #fff;
+    }
+
+    .hero-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+
+    .progress {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress div {
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 30px;
+      margin-top: 30px;
+      color: #fff;
+    }
+
+    .hero-stats div {
+      text-align: center;
+    }
+
+    .hero-stats span {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--bg-light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 40px;
+      animation: marquee 25s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      text-transform: uppercase;
+    }
+
+    .marquee-item span {
+      color: var(--primary);
+      margin-left: 4px;
+      font-style: italic;
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .partners {
+      background: var(--bg-light);
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .partners .logos {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .partners .logo {
+      width: 100px;
+      height: 60px;
+      background: #ddd;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: #555;
+    }
+
+    .hackathon-banner {
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 80px 60px;
+      text-align: center;
+    }
+
+    .hackathon-banner h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 1.2rem;
+      margin: 20px 0;
+    }
+
+    .countdown div {
+      text-align: center;
+    }
+
+    .countdown span {
+      display: block;
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .testimonial {
+      background: var(--bg-light);
+      padding: 40px;
+      border-radius: var(--radius);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+
+    .stars {
+      color: #ffb400;
+    }
+
+    .footer {
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 60px 0;
+    }
+
+    .footer .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .footer a {
+      color: #ccc;
+    }
+
+    .footer a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.85rem;
+      color: #aaa;
+    }
+
+    .back-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .back-top.visible {
+      opacity: 1;
+    }
+
+    /* C2C section */
+    .c2c-section {
+      background: #0a0a0a;
+      padding: 100px 60px;
+    }
+
+    .c2c-header {
+      max-width: 800px;
+      margin-bottom: 60px;
+    }
+
+    .c2c-eyebrow {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #60a5fa;
+      margin-bottom: 16px;
+    }
+
+    .c2c-title {
+      font-family: var(--font-head);
+      font-size: 4.5rem;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #fff;
+    }
+
+    .c2c-cards {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 16px;
+      overflow-x: auto;
+    }
+
+    .c2c-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 260px;
+      min-height: 320px;
+      padding: 32px;
+      border-radius: 4px;
+      color: #fff;
+      flex: 1;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .c2c-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    .c2c-number {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .c2c-card-title {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin: 12px 0;
+    }
+
+    .c2c-desc {
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .c2c-cta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* Vision/Mission section */
+    .vision-mission-section {
+      background: #0f172a;
+      padding: 80px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .vision-left .vision-img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 16px;
+      position: relative;
+    }
+
+    .vision-left .vision-img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(37, 99, 235, 0.15);
+      border-radius: 16px;
+    }
+
+    .vision-right .vision-eyebrow {
+      font-size: 0.72rem;
+      color: #60a5fa;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .vision-right .vision-title {
+      font-family: var(--font-head);
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .vision-right .vision-desc {
+      font-size: 1rem;
+      color: #94a3b8;
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .vision-right .vision-quote {
+      border-left: 3px solid #2563eb;
+      padding-left: 20px;
+      color: #60a5fa;
+      font-style: italic;
+      margin-top: 24px;
+    }
+
+    .vision-right .vision-cta {
+      margin-top: 20px;
+    }
+
+    .careers-left .overlay-text span:nth-child(odd) {
+      color: #fff;
+    }
+
+    .careers-left .overlay-text span:nth-child(even) {
+      color: #60a5fa;
+    }
+
+    .careers-right {
+      background: #fff;
+      padding: 60px;
+    }
+
+    .careers-right .label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: #0f766e;
+      margin-bottom: 12px;
+    }
+
+    .careers-right h2 {
+      font-family: var(--font-head);
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #0a0f1e;
+      margin-bottom: 20px;
+    }
+
+    .careers-right p {
+      font-size: 1rem;
+      color: #64748b;
+      line-height: 1.75;
+      max-width: 420px;
+      margin-bottom: 20px;
+    }
+
+    .careers-right .badge {
+      background: #dcfce7;
+      color: #16a34a;
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .careers-right .apply-btn {
+      background: #2563eb;
+      color: #fff;
+      border-radius: 50px;
+      padding: 12px 28px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+
+    @media (max-width:768px) {
+      .c2c-title {
+        font-size: 2.5rem;
+      }
+
+      .c2c-cards {
+        flex-direction: column;
+      }
+
+      .c2c-card {
+        min-height: 280px;
+        width: 100%;
+      }
+    }
+
+    /* Solutions grid for desktop */
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .solution-card {
+      position: relative;
+      height: 480px;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .solution-card:hover {
+      transform: scale(1.02);
+    }
+
+    .solution-card .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%);
+      transition: background 0.3s ease;
+    }
+
+    .solution-card:hover .overlay {
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.25) 50%, transparent 100%);
+    }
+
+    .card-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 28px;
+      color: #fff;
+      font-family: var(--font-head);
+    }
+
+    .domain-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .card-title em {
+      font-style: normal;
+    }
+
+    .learn-more {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+    }
 
 
     /* RESPONSIVE */
     @media (max-width:900px) {
-      .navbar { padding:15px 24px; }
-      .nav-links { display:none; }
-      .nav-cta { display:none; }
-      .hamburger { display:flex; }
-      .grid-2 { grid-template-columns:1fr; }
-      .hero { padding:80px 24px; grid-template-columns:1fr; }
-      .hero-right { display:none; }
-      .partners .logos { justify-content:center; }
-      .footer .grid { grid-template-columns:1fr 1fr; }
-/* Solutions card grid */
-.solutions-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 40px;
-}
-.solution-card {
-  position: relative;
-  height: 480px;
-  border-radius: 16px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.3s ease, background 0.3s ease;
-  background-size: cover;
-  background-position: center;
-}
-.solution-card:hover {
-  transform: scale(1.02);
-}
-.solution-card .overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
-  transition: background 0.3s ease;
-}
-.solution-card:hover .overlay {
-  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.25) 50%, transparent 100%);
-}
-.card-content {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 28px;
-  color: #fff;
-  font-family: var(--font-head);
-}
-.domain-tag {
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #93c5fd;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-.card-title {
-  font-size: 1.4rem;
-  font-weight: 800;
-  line-height: 1.2;
-  margin-bottom: 12px;
-}
-.card-title em { font-style: normal; }
-.learn-more {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #fff;
-}
-@media (max-width: 768px) {
-  .solutions-grid { grid-template-columns: 1fr; }
-  .solution-card { height: 320px; }
-}
+      .navbar {
+        padding: 15px 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 80px 24px;
+        grid-template-columns: 1fr;
+      }
+
+      .hero-right {
+        display: none;
+      }
+
+      .partners .logos {
+        justify-content: center;
+      }
+
+      .footer .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      /* Solutions card grid */
+      .solutions-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 40px;
+      }
+
+      .solution-card {
+        position: relative;
+        height: 480px;
+        border-radius: 16px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.3s ease, background 0.3s ease;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .solution-card:hover {
+        transform: scale(1.02);
+      }
+
+      .solution-card .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%);
+        transition: background 0.3s ease;
+      }
+
+      .solution-card:hover .overlay {
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.25) 50%, transparent 100%);
+      }
+
+      .card-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 28px;
+        color: #fff;
+        font-family: var(--font-head);
+      }
+
+      .domain-tag {
+        font-size: 0.65rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #93c5fd;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .card-title {
+        font-size: 1.4rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 12px;
+      }
+
+      .card-title em {
+        font-style: normal;
+      }
+
+      .learn-more {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #fff;
+      }
+
+      @media (max-width: 768px) {
+        .solutions-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .solution-card {
+          height: 320px;
+        }
+      }
     }
   </style>
 </head>
+
 <body>
   <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
@@ -359,11 +1058,13 @@
   <!-- HERO -->
   <section class="hero grid-2" id="hero">
     <div class="hero-left">
-      <div class="hero-badge" style="background:rgba(255,255,255,0.1); padding:6px 12px; border-radius:30px; display:inline-flex; gap:6px; align-items:center; color:#e0e7ff; font-size:0.85rem;">
+      <div class="hero-badge"
+        style="background:rgba(255,255,255,0.1); padding:6px 12px; border-radius:30px; display:inline-flex; gap:6px; align-items:center; color:#e0e7ff; font-size:0.85rem;">
         <span style="width:6px;height:6px;background:#2563eb;border-radius:50%;"></span>IncuXai × RTIH Anantapur
       </div>
       <h1>AI For <span class="gradient">Core</span> Domains</h1>
-      <p class="subtitle">Bridging cutting‑edge AI research with real‑world challenges across Healthcare, Construction, and Branding.</p>
+      <p class="subtitle">Bridging cutting‑edge AI research with real‑world challenges across Healthcare, Construction,
+        and Branding.</p>
       <div class="hero-actions">
         <button class="btn btn-primary" onclick="scrollToSection('#products')">Explore Solutions →</button>
         <button class="btn btn-outline" onclick="scrollToSection('#about')">Our Story</button>
@@ -378,12 +1079,16 @@
       <div class="glass-card" style="margin-bottom:20px;">
         <h3>Healthcare AI</h3>
         <p>Diagnostics, predictive care & personalized treatment.</p>
-        <div class="progress"><div style="width:78%;"></div></div>
+        <div class="progress">
+          <div style="width:78%;"></div>
+        </div>
       </div>
       <div class="glass-card">
         <h3>Construction AI</h3>
         <p>Safety monitoring, risk prediction & site optimization.</p>
-        <div class="progress"><div style="width:65%;"></div></div>
+        <div class="progress">
+          <div style="width:65%;"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -431,12 +1136,14 @@
   <section class="section" id="about">
     <div class="grid-2">
       <div>
-        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80" alt="Team" style="width:100%; border-radius:var(--radius);" />
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80" alt="Team"
+          style="width:100%; border-radius:var(--radius);" />
       </div>
       <div>
         <h2 class="eyebrow">Our Journey</h2>
         <h1 class="title">From Startup to Global Impact</h1>
-        <p class="subtitle">We started with a vision to bring AI to core industries, empowering students, corporates, and investors alike.</p>
+        <p class="subtitle">We started with a vision to bring AI to core industries, empowering students, corporates,
+          and investors alike.</p>
         <div class="hero-stats">
           <div><span>500+</span>Students</div>
           <div><span>12+</span>Mentors</div>
@@ -447,25 +1154,8 @@
     </div>
   </section>
 
-  <!-- VISION / MISSION -->
-  <section class="section" id="vision-mission">
-    <div class="center">
-      <h2 class="eyebrow">Vision &amp; Mission</h2>
-      <h1 class="title">Guiding Principles</h1>
-      <p class="subtitle">Democratizing AI across essential sectors.</p>
-    </div>
-    <div class="grid-2" style="margin-top:40px;">
-      <div class="glass-card">
-        <h3>AI Across All Core Industries</h3>
-        <p>Integrating AI in civil engineering, expanding to medical, mechanical, and hospitality.</p>
-        <blockquote>“Bringing AI into core fields to build smarter systems across every industry.”</blockquote>
-      </div>
-      <div class="glass-card">
-        <h3>Talent + Platform = Innovation</h3>
-        <p>Uniting brightest talent with robust platforms to create world‑class AI solutions.</p>
-        <blockquote>“Enabling innovators to turn ideas into cutting‑edge AI solutions.”</blockquote>
-      </div>
-    </div>
+  </div>
+  </div>
   </section>
 
   <!-- PRODUCTS -->
@@ -473,11 +1163,13 @@
     <div class="center">
       <h2 class="eyebrow">OUR SOLUTIONS</h2>
       <h1 class="title" style="font-size:2.5rem;font-weight:800;">Domain‑Specific AI Platforms</h1>
-      <p class="subtitle" style="color:#6b5c2e;">From healthcare records to construction risk management, we provide end‑to‑end AI pipelines.</p>
+      <p class="subtitle" style="color:#6b5c2e;">From healthcare records to construction risk management, we provide
+        end‑to‑end AI pipelines.</p>
     </div>
     <div class="solutions-grid">
       <!-- Healthcare Card -->
-      <a href="#contact" class="solution-card" style="background-image:url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=800&q=80'); border-top:3px solid #3b82f6;">
+      <a href="#contact" class="solution-card"
+        style="background-image:url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=800&q=80'); border-top:3px solid #3b82f6;">
         <div class="overlay"></div>
         <div class="card-content">
           <div class="domain-tag">Healthcare</div>
@@ -486,7 +1178,8 @@
         </div>
       </a>
       <!-- Construction Card -->
-      <a href="#contact" class="solution-card" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80'); border-top:3px solid #22c55e;">
+      <a href="#contact" class="solution-card"
+        style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80'); border-top:3px solid #22c55e;">
         <div class="overlay"></div>
         <div class="card-content">
           <div class="domain-tag">Construction</div>
@@ -495,7 +1188,8 @@
         </div>
       </a>
       <!-- Branding Card -->
-      <a href="#contact" class="solution-card" style="background-image:url('https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&q=80'); border-top:3px solid #a855f7;">
+      <a href="#contact" class="solution-card"
+        style="background-image:url('https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&q=80'); border-top:3px solid #a855f7;">
         <div class="overlay"></div>
         <div class="card-content">
           <div class="domain-tag">AI Branding</div>
@@ -507,44 +1201,134 @@
   </section>
 
   <!-- C2C -->
-<section class="c2c-section" id="c2c">
-  <div class="c2c-header">
-    <p class="c2c-eyebrow">COLLEGE TO CORPORATE</p>
-    <h1 class="c2c-title">Bridge the Gap<br>College &amp; Corporate</h1>
+  <section class="c2c-section" id="c2c">
+    <div class="c2c-header">
+      <p class="c2c-eyebrow">COLLEGE TO CORPORATE</p>
+      <h1 class="c2c-title">Bridge the Gap<br>College &amp; Corporate</h1>
+    </div>
+    <div class="c2c-cards">
+      <div class="c2c-card" style="background:#2563eb;">
+        <p class="c2c-number">01 — ON-CAMPUS</p>
+        <h3 class="c2c-card-title">Workshops at IIT Hyderabad</h3>
+        <p class="c2c-desc">Hands‑on sessions teaching AI fundamentals, data pipelines, and model deployment.</p>
+        <a href="#contact" class="c2c-cta">Learn More →</a>
+      </div>
+      <div class="c2c-card" style="background:#7c3aed;">
+        <p class="c2c-number">02 — ON-CAMPUS</p>
+        <h3 class="c2c-card-title">Mini Projects at IITH</h3>
+        <p class="c2c-desc">Build real mini projects under IITH alumni mentorship — portfolio‑ready output.</p>
+        <a href="#contact" class="c2c-cta">Learn More →</a>
+      </div>
+      <div class="c2c-card" style="background:#dc2626;">
+        <p class="c2c-number">03 — ON-CAMPUS</p>
+        <h3 class="c2c-card-title">AI Workshops</h3>
+        <p class="c2c-desc">Focused workshops on AI/ML techniques for core domain challenges.</p>
+        <a href="#contact" class="c2c-cta">Learn More →</a>
+      </div>
+      <div class="c2c-card" style="background:#059669;">
+        <p class="c2c-number">04 — ON-CAMPUS</p>
+        <h3 class="c2c-card-title">Vibe Coding Workshop</h3>
+        <p class="c2c-desc">Create &amp; deploy your first website using no‑code AI tools — 8 Mar 2026.</p>
+        <a href="#contact" class="c2c-cta">Learn More →</a>
+      </div>
+      <div class="c2c-card" style="background:#d97706;">
+        <p class="c2c-number">05 — ON-CAMPUS</p>
+        <h3 class="c2c-card-title">Internships at IncuXai</h3>
+        <p class="c2c-desc">Work on real products inside IncuXai — selected from top workshop and program performers.
+        </p>
+        <a href="#contact" class="c2c-cta">Learn More →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREERS -->
+  <section id="careers" style="background:#fff; padding:80px 60px;">
+    <div style="max-width:1200px; margin:0 auto; display:grid; 
+              grid-template-columns:1fr 1fr; gap:60px; align-items:center;">
+
+      <!-- LEFT: Single image with overlay text -->
+      <div style="position:relative; border-radius:16px; overflow:hidden;">
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&q=80" alt="Careers" style="width:100%; height:460px; object-fit:cover; 
+               object-position:center; display:block;" />
+        <!-- Dark overlay -->
+        <div style="position:absolute; inset:0; 
+                  background:linear-gradient(to top, rgba(0,0,0,0.75) 0%, 
+                  rgba(0,0,0,0.3) 60%, transparent 100%);"></div>
+        <!-- Text overlay -->
+        <div style="position:absolute; bottom:32px; left:32px;">
+          <div style="font-family:'Syne',sans-serif; font-weight:800; 
+                    font-size:2rem; line-height:1.3;">
+            <div style="color:#ffffff;">You Learn</div>
+            <div style="color:#60a5fa;">You Build</div>
+            <div style="color:#ffffff;">You Lead</div>
+            <div style="color:#60a5fa;">Here</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Text content -->
+      <div>
+        <div style="font-size:0.72rem; letter-spacing:0.12em; 
+                  color:#0f766e; font-weight:600; 
+                  text-transform:uppercase; margin-bottom:12px;">
+          CAREERS
+        </div>
+        <h2 style="font-family:'Syne',sans-serif; font-size:2.8rem; 
+                 font-weight:800; color:#0a0f1e; margin:0 0 20px;">
+          Join Us
+        </h2>
+        <p style="font-size:1rem; color:#64748b; line-height:1.75; 
+                max-width:420px; margin-bottom:28px;">
+          Shape the future of AI in core industries. We're looking
+          for bold thinkers, builders, and leaders ready to make
+          a real-world impact.
+        </p>
+        <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+          <span style="background:#dcfce7; color:#16a34a; border-radius:50px; 
+                     padding:8px 18px; font-size:0.8rem; font-weight:700;">
+            Hiring Open
+          </span>
+          <button class="btn btn-primary" style="border-radius:50px; 
+                padding:12px 28px; font-size:0.95rem;">
+            Apply Now →
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <div class="careers-left">
+    <div style="position:relative; display:inline-block; width:100%;">
+      <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&q=80" alt="Team Collaboration" style="width:100%; height:420px; object-fit:cover; 
+             object-position:center top; border-radius:12px; display:block;" />
+      <div style="position:absolute; bottom:24px; left:24px; 
+                display:flex; flex-direction:column;
+                font-family:'Syne',sans-serif; font-size:1.6rem; 
+                font-weight:800; line-height:1.4;">
+        <span style="color:#ffffff;">You Learn</span>
+        <span style="color:#60a5fa;">You Build</span>
+        <span style="color:#ffffff;">You Lead</span>
+        <span style="color:#60a5fa;">Here</span>
+      </div>
+    </div>
   </div>
-  <div class="c2c-cards">
-    <div class="c2c-card" style="background:#2563eb;">
-      <p class="c2c-number">01 — ON-CAMPUS</p>
-      <h3 class="c2c-card-title">Workshops at IIT Hyderabad</h3>
-      <p class="c2c-desc">Hands‑on sessions teaching AI fundamentals, data pipelines, and model deployment.</p>
-      <a href="#contact" class="c2c-cta">Learn More →</a>
-    </div>
-    <div class="c2c-card" style="background:#7c3aed;">
-      <p class="c2c-number">02 — ON-CAMPUS</p>
-      <h3 class="c2c-card-title">Mini Projects at IITH</h3>
-      <p class="c2c-desc">Build real mini projects under IITH alumni mentorship — portfolio‑ready output.</p>
-      <a href="#contact" class="c2c-cta">Learn More →</a>
-    </div>
-    <div class="c2c-card" style="background:#dc2626;">
-      <p class="c2c-number">03 — ON-CAMPUS</p>
-      <h3 class="c2c-card-title">AI Workshops</h3>
-      <p class="c2c-desc">Focused workshops on AI/ML techniques for core domain challenges.</p>
-      <a href="#contact" class="c2c-cta">Learn More →</a>
-    </div>
-    <div class="c2c-card" style="background:#059669;">
-      <p class="c2c-number">04 — ON-CAMPUS</p>
-      <h3 class="c2c-card-title">Vibe Coding Workshop</h3>
-      <p class="c2c-desc">Create &amp; deploy your first website using no‑code AI tools — 8 Mar 2026.</p>
-      <a href="#contact" class="c2c-cta">Learn More →</a>
-    </div>
-    <div class="c2c-card" style="background:#d97706;">
-      <p class="c2c-number">05 — ON-CAMPUS</p>
-      <h3 class="c2c-card-title">Internships at IncuXai</h3>
-      <p class="c2c-desc">Work on real products inside IncuXai — selected from top workshop and program performers.</p>
-      <a href="#contact" class="c2c-cta">Learn More →</a>
-    </div>
+  <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&q=80" alt="Team Collaboration" />
+  <div class="overlay-text">
+    <span>You Learn</span>
+    <span>You Build</span>
+    <span>You Lead</span>
+    <span>Here</span>
   </div>
-</section>
+  </div>
+  <div class="careers-right">
+    <div class="label">CAREERS</div>
+    <h2>Join Us</h2>
+    <p>Shape the future of AI in core industries. We're looking for bold thinkers, builders, and leaders ready to make
+      a real‑world impact.</p>
+    <div class="badge">Hiring Open</div>
+    <button class="apply-btn">Apply Now →</button>
+  </div>
+  </section>
 
   <!-- TESTIMONIALS -->
   <section class="section" id="testimonials">
@@ -571,22 +1355,6 @@
     </div>
   </section>
 
-  <!-- CAREERS -->
-  <section class="section" id="careers">
-    <div class="center">
-      <h2 class="eyebrow">Careers</h2>
-      <h1 class="title">Join Our Growing Team</h1>
-    </div>
-    <div class="glass-card" style="margin:auto; max-width:800px; text-align:center;">
-      <div class="hiring-badge" style="display:inline-flex; align-items:center; gap:6px; background:#e6f4ea; color:#00c864; padding:6px 12px; border-radius:30px; margin-bottom:20px;">
-        Hiring Open
-      </div>
-      <h3>AI Engineer</h3>
-      <p>Design and implement AI pipelines for healthcare, construction, and branding domains.</p>
-      <a href="#contact" class="btn btn-primary">Apply Now →</a>
-    </div>
-  </section>
-
   <!-- CONTACT -->
   <section class="section" id="contact">
     <div class="grid-2">
@@ -603,15 +1371,24 @@
         <h3 class="title">Contact Details</h3>
         <div class="contact-detail">
           <div class="contact-icon">📍</div>
-          <div class="contact-detail-text"><h5>Address</h5><p>Hyderabad, Amaravati, Bengaluru, Chennai, India</p></div>
+          <div class="contact-detail-text">
+            <h5>Address</h5>
+            <p>Hyderabad, Amaravati, Bengaluru, Chennai, India</p>
+          </div>
         </div>
         <div class="contact-detail">
           <div class="contact-icon">✉️</div>
-          <div class="contact-detail-text"><h5>Email</h5><p>info@incuxai.com</p></div>
+          <div class="contact-detail-text">
+            <h5>Email</h5>
+            <p>info@incuxai.com</p>
+          </div>
         </div>
         <div class="contact-detail">
           <div class="contact-icon">🕒</div>
-          <div class="contact-detail-text"><h5>Hours</h5><p>Mon–Fri 9 AM – 5 PM IST</p></div>
+          <div class="contact-detail-text">
+            <h5>Hours</h5>
+            <p>Mon–Fri 9 AM – 5 PM IST</p>
+          </div>
         </div>
       </div>
     </div>
@@ -666,7 +1443,7 @@
     function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
     // Smooth section scroll
     function scrollToSection(id) { document.querySelector(id).scrollIntoView({ behavior: 'smooth' }); }
-    function scrollToTop() { window.scrollTo({ top:0, behavior:'smooth' }); }
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
     // Tab switching
     function switchTab(tab, btn) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -684,10 +1461,10 @@
         clearInterval(timer);
         return;
       }
-      const d = Math.floor(diff / (1000*60*60*24));
-      const h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
-      const m = Math.floor((diff % (1000*60*60)) / (1000*60));
-      const s = Math.floor((diff % (1000*60)) / 1000);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
       document.getElementById('days').textContent = d;
       document.getElementById('hours').textContent = h;
       document.getElementById('minutes').textContent = m;
@@ -700,9 +1477,10 @@
     function registerFree() { alert('Registration form coming soon!'); }
     // Scroll reveal (simple fade)
     const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
-    }, { threshold:0.12 });
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
     document.querySelectorAll('.section, .partners, .hackathon-banner, .testimonial').forEach(el => revealObserver.observe(el));
   </script>
 </body>
+
 </html>
